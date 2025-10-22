@@ -22,6 +22,7 @@ cfg-if = "1.0.1"
 [features]
 default = ["trigen"]
 trigen = []
+no_debug = []
 
 [[bin]]
 name = "mem_check_triangle_build"

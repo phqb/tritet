@@ -14,7 +14,8 @@ fn main() {
                 .compile("c_code_interface_triangle");
         }
     }
-    cc::Build::new()
+    let mut tetgen = cc::Build::new();
+    tetgen
         .cpp(true)
         .file("c_code/predicates.cxx")
         .file("c_code/tetgen.cxx")
@@ -22,8 +23,10 @@ fn main() {
         .flag("-Wno-int-to-pointer-cast")
         .flag("-Wno-unused-parameter")
         .flag("-Wno-unused-but-set-variable")
-        .flag("-Wno-maybe-uninitialized")
-        .compile("c_code_interface_tetgen");
+        .flag("-Wno-maybe-uninitialized");
+    #[cfg(feature = "no_debug")]
+    tetgen.define("NDEBUG", None);
+    tetgen.compile("c_code_interface_tetgen");
 }
 
 #[cfg(target_os = "windows")]
@@ -38,10 +41,13 @@ fn main() {
                 .compile("c_code_interface_triangle");
         }
     }
-    cc::Build::new()
+    let mut tetgen = cc::Build::new();
+    tetgen
         .cpp(true)
         .file("c_code/predicates.cxx")
         .file("c_code/tetgen.cxx")
-        .file("c_code/interface_tetgen.cpp")
-        .compile("c_code_interface_tetgen");
+        .file("c_code/interface_tetgen.cpp");
+    #[cfg(feature = "no_debug")]
+    tetgen.define("NDEBUG", None);
+    tetgen.compile("c_code_interface_tetgen");
 }
